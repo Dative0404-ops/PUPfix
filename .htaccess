@@ -1,0 +1,17 @@
+# Raise PHP upload limits to allow 5 photos of up to 40 MB each.
+<IfModule php_module>
+  php_value upload_max_filesize 40M
+  php_value post_max_size 210M
+  php_value max_file_uploads 10
+  php_value max_execution_time 300
+  php_value max_input_time 300
+  php_value memory_limit 256M
+</IfModule>
+<IfModule mod_php.c>
+  php_value upload_max_filesize 40M
+  php_value post_max_size 210M
+  php_value max_file_uploads 10
+  php_value max_execution_time 300
+  php_value max_input_time 300
+  php_value memory_limit 256M
+</IfModule>
