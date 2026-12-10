@@ -176,4 +176,4 @@ foreach ($errors as $m) echo '<div class="alert alert-error">' . e($m) . '</div>
   <label for="et_cat">Category</label><select id="et_cat" name="category_id" required><?php foreach ($allCats as $c): ?><option value="<?= $c['id'] ?>"><?= e($c['name']) ?></option><?php endforeach; ?></select>
   <label for="et_name">Item type name</label><input id="et_name" name="name" maxlength="100" required>
   <div class="form-actions"><button type="button" class="btn btn-light" data-close>Cancel</button><button class="btn btn-primary">Save changes</button></div></form></dialog>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

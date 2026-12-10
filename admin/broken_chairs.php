@@ -1,4 +1,5 @@
 <?php
+
 /** Broken chair identification: unique IDs, photo evidence, and verification (pending / verified / rejected). */
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/widgets.php';
@@ -177,4 +178,4 @@ foreach ($errors as $m) echo '<div class="alert alert-error">' . e($m) . '</div>
 </dialog>
 <datalist id="dl-bc-buildings"><?php foreach ($buildings as $b): ?><option value="<?= e($b) ?>"><?php endforeach; ?></datalist>
 <datalist id="dl-bc-rooms"><?php foreach ($rooms as $r): ?><option value="<?= e($r) ?>"><?php endforeach; ?></datalist>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

@@ -190,4 +190,4 @@ foreach ($errors as $m) echo '<div class="alert alert-error">' . e($m) . '</div>
   function sumChairs() { var t = 0; invInputs.forEach(function (i) { t += Math.max(0, parseInt(i.value, 10) || 0); }); document.getElementById('i_total').value = t; }
   invInputs.forEach(function (i) { i.addEventListener('input', sumChairs); }); sumChairs();
 </script>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

@@ -146,4 +146,4 @@ foreach ($errors as $m) echo '<div class="alert alert-error">' . e($m) . '</div>
   </form>
 </dialog>
 <datalist id="dl-rooms-buildings"><?php foreach ($buildingList as $b): ?><option value="<?= e($b) ?>"><?php endforeach; ?></datalist>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

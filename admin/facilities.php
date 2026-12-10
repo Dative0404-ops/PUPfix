@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Facilities & equipment inventory: every classroom item (furniture, electrical,
  * technology, fixtures, safety) per room with good / damaged / broken / missing
@@ -236,4 +237,4 @@ foreach ($errors as $m) echo '<div class="alert alert-error">' . e($m) . '</div>
   document.querySelectorAll('[data-open="dlg-item"]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(sumItems, 0); }); });
   sumItems();
 </script>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

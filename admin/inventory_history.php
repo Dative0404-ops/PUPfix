@@ -35,8 +35,9 @@ $total = (int)q("SELECT COUNT(*) FROM inventory_history h WHERE $w", $p)->fetchC
 $rows = q("SELECT h.*, u.full_name AS by_name FROM inventory_history h LEFT JOIN users u ON u.id = h.changed_by WHERE $w ORDER BY $order LIMIT $per OFFSET $off", $p)->fetchAll();
 $sum = q("SELECT COUNT(*) total, COALESCE(SUM(action='added'),0) added, COALESCE(SUM(action='updated'),0) updated, COALESCE(SUM(action='deleted'),0) deleted FROM inventory_history")->fetch();
 $buildings = inv_buildings();
-$pageTitle = 'Inventory history'; $active = 'inv_history';
+$pageTitle = 'Inventory history'; $active = 'inv_history'; $invTab = 'history';
 include __DIR__ . '/../includes/header.php';
+include __DIR__ . '/../includes/inv_nav.php';
 foreach ($errors ?? [] as $m) echo '<div class="alert alert-error">' . e($m) . '</div>'; ?>
 <div class="stats">
   <?= stat_card('History entries', $sum['total'], 'All recorded changes', 'clock', 'admin/inventory_history.php') ?>
@@ -81,4 +82,4 @@ foreach ($errors ?? [] as $m) echo '<div class="alert alert-error">' . e($m) . '
 </tbody></table></div>
 <div class="tbl-foot"><span>Showing <?= $total ? $off + 1 : 0 ?> to <?= $off + count($rows) ?> of <?= $total ?> entr<?= $total === 1 ? 'y' : 'ies' ?></span><span><?= (int)$sum['total'] ?> changes recorded in total</span></div></div>
 <?= pager($page, $pages) ?>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

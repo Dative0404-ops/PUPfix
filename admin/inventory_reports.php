@@ -112,10 +112,11 @@ $rows = q("$select $base $group ORDER BY $orderSql LIMIT $per OFFSET $off", $p)-
 
 $buildings = inv_buildings();
 $cats = inv_categories();
-$pageTitle = 'Inventory reports'; $active = 'inv_reports';
+$pageTitle = 'Inventory reports'; $active = 'inv_reports'; $invTab = 'reports';
 $q2 = $_GET; unset($q2['export']);
 $exportUrl = fn(string $kind) => '?' . e(http_build_query(array_merge($q2, ['export' => $kind])));
-include __DIR__ . '/../includes/header.php'; ?>
+include __DIR__ . '/../includes/header.php';
+include __DIR__ . '/../includes/inv_nav.php'; ?>
 <div class="toolbar">
   <div><h2 style="margin:0">Inventory reports</h2><p class="muted" style="margin:.2rem 0 0"><?= e($labels[$report]) ?> · <?= e($scope) ?></p></div>
   <div class="row-actions">
@@ -144,4 +145,4 @@ include __DIR__ . '/../includes/header.php'; ?>
 </tbody></table></div>
 <div class="tbl-foot"><span><?= showing($total, $off, count($rows), 'row') ?></span><span><?= e($scope) ?></span></div></div>
 <?= pager($page, $pages) ?>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

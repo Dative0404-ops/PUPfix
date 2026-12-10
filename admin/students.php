@@ -122,7 +122,7 @@ include __DIR__ . '/../includes/header.php'; ?>
       <select name="dir"><option value="asc" <?= $dir === 'asc' ? 'selected' : '' ?>>Ascending</option><option value="desc" <?= $dir === 'desc' ? 'selected' : '' ?>>Descending</option></select>
       <?= per_page($per) ?>
       <button class="btn btn-primary">Apply</button><a class="btn btn-light" href="?">Clear</a></form>
-    <div class="card"><div class="card-head"><h3><?= $listed ?> listed · <?= $registered ?> registered</h3></div><div class="table-wrap"><table>
+    <div class="card sid-table"><div class="card-head"><h3><?= $listed ?> listed · <?= $registered ?> registered</h3></div><div class="table-wrap"><table>
       <thead><tr><th><?= sort_link('id', 'Student number', $sort, $dir) ?></th><th><?= sort_link('name', 'Name on list', $sort, $dir) ?></th><th>Account</th><th><?= sort_link('added', 'Added', $sort, $dir) ?></th><th></th></tr></thead><tbody>
       <?php foreach ($rows as $r): ?><tr><td><strong><?= e($r['student_id']) ?></strong></td><td><?= e($r['full_name'] ?: '—') ?></td><td><?= $r['account'] ? badge('Active') . ' ' . e($r['account']) : '<span class="muted">Not registered</span>' ?></td>
         <td><small class="muted"><?= e(fdate($r['added_at'])) ?></small></td>

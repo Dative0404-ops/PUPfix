@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Inventory Management hub: one main module for every inventory function.
  * Aggregated overview with internal tabs for chairs, broken chairs, facilities,
@@ -60,4 +61,4 @@ foreach ($errors ?? [] as $m) echo '<div class="alert alert-error">' . e($m) . '
   <a class="mod-card" href="<?= url('admin/rooms.php') ?>"><span class="mc-ico"><?= icon('building') ?></span><span><strong>Room Management</strong><small>Buildings, rooms &amp; room inventories</small></span></a>
   <a class="mod-card" href="<?= url('admin/inventory_categories.php') ?>"><span class="mc-ico"><?= icon('folder') ?></span><span><strong>Category Management</strong><small>Categories &amp; item types</small></span></a>
 </div>
-<?php include __DIR__ . '/../includes/footer.php';
+<?php inv_nav_close(); include __DIR__ . '/../includes/footer.php';

@@ -153,4 +153,41 @@
     const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   });
+
+  // Inventory module: collapsible internal sidebar (only runs on pages that render #invSide)
+  const invSide = document.getElementById('invSide'), invShell = document.getElementById('invShell');
+  if (invSide && invShell) {
+    const invBtn = invShell.querySelector('[data-inv-toggle]'), wideNav = () => innerWidth > 1100;
+    const setInv = (collapsed, save) => {
+      invSide.classList.toggle('collapsed', collapsed);
+      invShell.classList.toggle('collapsed', collapsed);
+      if (invBtn) { invBtn.setAttribute('aria-expanded', String(!collapsed)); invBtn.setAttribute('aria-label', collapsed ? 'Expand inventory menu' : 'Collapse inventory menu'); }
+      if (save) { try { localStorage.setItem('invSideCollapsed', collapsed ? '1' : '0'); } catch (e) {} }
+    };
+    let invSaved = null; try { invSaved = localStorage.getItem('invSideCollapsed'); } catch (e) {}
+    if (wideNav()) setInv(invSaved === '1', false);
+    invBtn?.addEventListener('click', () => setInv(!invShell.classList.contains('collapsed'), true));
+    window.addEventListener('resize', () => { if (wideNav()) setInv(invSaved === '1', false); else setInv(false, false); });
+
+    // Tooltips for the icon-only (collapsed) state: reuse the shared .nav-tip element/styling
+    let invTip = document.body.querySelector('.nav-tip');
+    if (!invTip) { invTip = document.createElement('div'); invTip.className = 'nav-tip'; document.body.appendChild(invTip); }
+    const hideInvTip = () => invTip.classList.remove('show');
+    const showInvTip = el => {
+      if (!invSide.classList.contains('collapsed') || !wideNav()) return;
+      const r = el.getBoundingClientRect();
+      invTip.textContent = el.dataset.label;
+      invTip.style.left = (r.right + 14) + 'px';
+      invTip.style.top = (r.top + r.height / 2) + 'px';
+      invTip.classList.add('show');
+    };
+    invSide.querySelectorAll('.inv-link').forEach(a => {
+      a.addEventListener('mouseenter', () => showInvTip(a));
+      a.addEventListener('mouseleave', hideInvTip);
+      a.addEventListener('focus', () => showInvTip(a));
+      a.addEventListener('blur', hideInvTip);
+    });
+    invSide.addEventListener('scroll', hideInvTip, { passive: true });
+    window.addEventListener('resize', hideInvTip);
+  }
 })();
